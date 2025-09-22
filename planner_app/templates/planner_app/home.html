@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Study Planner - Home</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            background-image: url("{% static 'images/study_planner_image.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background-color: rgba(54, 69, 79, 0.6);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: auto;
+        }
+        h1 {
+            font-size: 3rem;
+        }
+        p {
+            font-size: 1.2rem;
+        }
+        a.btn {
+            display: inline-block;
+            margin-top: 40px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.btn:hover {
+            background-color: #DA70D6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Study Planner</h1>
+        <p>Organize your study tasks and stay on track!</p>
+        <a href="{% url 'study_tasks' %}" class="btn">View Study Tasks</a>
+    </div>
+</body>
+</html>

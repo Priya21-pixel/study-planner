@@ -1,0 +1,9 @@
+{% for flashcard in flashcards %}
+    <div style="margin-bottom: 10px;">
+        <strong>Q:</strong> {{ flashcard.question }}<br>
+        <strong>A:</strong> {{ flashcard.answer }}<br>
+        <a href="{% url 'delete_flashcard' flashcard.pk %}" onclick="return confirm('Are you sure you want to delete this flashcard?')">🗑 Delete</a>
+    </div>
+{% empty %}
+    <p>No flashcards available.</p>
+{% endfor %}

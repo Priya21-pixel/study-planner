@@ -1,0 +1,35 @@
+{% extends 'planner_app/base.html' %}
+{% block content %}
+<h2>📝 Quiz Mode</h2>
+<div class="row">
+    {% for card in cards %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5><b>{{ card.subject }}</b></h5>
+                <p><b>Q:</b> {{ card.question }}</p>
+                <p id="answer-{{ card.id }}" style="display: none;"><b>A:</b> {{ card.answer }}</p>
+                <button class="btn btn-warning btn-sm" onclick="toggleAnswer({{ card.id }})">👁 Show Answer</button>
+
+                <form method="POST" action="{% url 'submit_answer' card.id %}">
+                    {% csrf_token %}
+                    <button name="is_correct" value="true" class="btn btn-success btn-sm">✅ Correct</button>
+                    <button name="is_correct" value="false" class="btn btn-danger btn-sm">❌ Wrong</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+function toggleAnswer(id) {
+    var ans = document.getElementById("answer-" + id);
+    if (ans.style.display === "none") {
+        ans.style.display = "block";
+    } else {
+        ans.style.display = "none";
+    }
+}
+</script>
+{% endblock %}
